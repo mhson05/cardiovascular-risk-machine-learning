@@ -5,15 +5,17 @@
 ## 1. Cấu trúc thư mục dự án
 
 ```text
-cardiovascular-risk-ml-ptit/
+cardiovascular-risk-machine-learning/
 │
 ├── .gitignore
-├── healthcare_cvd_risk_pipeline.ipynb   # File Notebook chính, chạy end-to-end, nhúng sẵn kết quả
-├── requirements.txt                     # Danh sách thư viện và phiên bản ghim ổn định
-├── data/
+├── pyproject.toml                         # Khai báo phụ thuộc và cấu hình dự án cho uv
+├── uv.lock                                # Khóa phiên bản thư viện tái lập hoàn toàn
+├── healthcare_cvd_risk_pipeline.ipynb     # File Notebook chính, chạy end-to-end, nhúng sẵn kết quả
+├── figures/                               # Các biểu đồ nghiên cứu được xuất tự động
+└── data/
     └── raw/
-        ├── framingham.csv               # Tập A: 4.240 bệnh nhân, Mỹ (Tỷ lệ bệnh 15.19%)
-        └── cardio_train.csv             # Tập B: 70.000 mẫu (68.619 sạch), Đông Âu (Tỷ lệ bệnh 49.47%)
+        ├── framingham.csv                 # Tập A: 4.240 bệnh nhân, Mỹ (Tỷ lệ bệnh 15.19%)
+        └── cardio_train.csv               # Tập B: 70.000 mẫu (68.570 sạch), Đông Âu (Tỷ lệ bệnh 49.47%)
 ```
 
 ---
@@ -25,7 +27,7 @@ Dự án thu thập và đối chiếu hai tập dữ liệu độc lập nhằm
 | Tập dữ liệu             | Nguồn / Xuất xứ                  | Thiết kế                             | Quy mô     | Nhãn dự đoán                                         |
 | :---------------------- | :------------------------------- | :----------------------------------- | :--------- | :--------------------------------------------------- |
 | **Tập A: Framingham**   | NHLBI & ĐH Boston (Kaggle)       | Thuần tập dài hạn (Cohort)           | 4.240 mẫu  | `TenYearCHD` (Biến cố tim mạch 10 năm, 15.19% dương) |
-| **Tập B: Cardio Train** | Hồ sơ khám bệnh Đông Âu (Kaggle) | Cắt ngang lâm sàng (Cross-sectional) | 70.000 mẫu | `cardio` (Bệnh tim hiện mắc, 49.47% dương)           |
+| **Tập B: Cardio Train** | Hồ sơ khám bệnh Đông Âu (Kaggle) | Cắt ngang lâm sàng (Cross-sectional) | 70.000 mẫu (68.570 sạch) | `cardio` (Bệnh tim hiện mắc, 49.97% gốc / 49.47% sau lọc) |
 
 - **Đặc trưng chung:** Đồng bộ về 8 chỉ số lâm sàng (Tuổi, Giới tính, BMI, Huyết áp tâm thu/tâm trương, Cholesterol, Glucose, Hút thuốc).
 - **Lưu trữ:** Đặt tại `data/raw/` dưới định dạng CSV gốc.
